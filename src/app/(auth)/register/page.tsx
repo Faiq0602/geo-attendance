@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { createClient } from "@/lib/supabase/client";
-import type { Database } from "@/types/database.types";
 
 type RegisterErrors = {
   fullName?: string;
@@ -56,7 +55,15 @@ export default function RegisterPage() {
 
     setSubmitting(true);
     const supabase = createClient();
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName.trim(),
+        },
+      },
+    });
 
     if (error || !data.user) {
       if (error?.message.toLowerCase().includes("already registered")) {
@@ -69,22 +76,7 @@ export default function RegisterPage() {
       return;
     }
 
-    const profilePayload = {
-      id: data.user.id,
-      full_name: fullName.trim(),
-      email,
-      role: "employee",
-    } satisfies Database["public"]["Tables"]["profiles"]["Insert"];
-
-    const { error: profileError } = await supabase.from("profiles").insert(profilePayload as never);
-
-    if (profileError) {
-      toast.error(profileError.message);
-      setSubmitting(false);
-      return;
-    }
-
-    toast.success("Account created! You can now log in.");
+    toast.success(data.session ? "Account created! You can now log in." : "Account created! Check your email to confirm it, then log in.");
     router.replace("/login");
   };
 
