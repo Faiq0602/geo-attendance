@@ -23,6 +23,7 @@ function getItems(role: Profile["role"]): SidebarItem[] {
 
   return [
     { href: "/", label: "Home" },
+    { href: "/history", label: "History" },
     { href: "/profile", label: "Profile" },
   ];
 }
@@ -47,7 +48,7 @@ export function Sidebar({ profile }: { profile: Profile }) {
 
       <nav className="mt-6 flex flex-1 flex-col gap-2">
         {items.map((item) => {
-          const active = pathname === item.href;
+          const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
 
           return (
             <Link

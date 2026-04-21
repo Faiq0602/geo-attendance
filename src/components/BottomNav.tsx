@@ -39,6 +39,21 @@ function UserIcon(active: boolean) {
   );
 }
 
+function HistoryIcon(active: boolean) {
+  return (
+    <svg viewBox="0 0 24 24" className={cn("h-5 w-5", active ? "text-indigo-600" : "text-slate-500")}>
+      <path
+        d="M7 5.5h10A1.5 1.5 0 0 1 18.5 7v12A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V7A1.5 1.5 0 0 1 7 5.5Zm2-2h6m-3 5v4l3 2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function GridIcon(active: boolean) {
   return (
     <svg viewBox="0 0 24 24" className={cn("h-5 w-5", active ? "text-indigo-600" : "text-slate-500")}>
@@ -108,6 +123,7 @@ function getItems(role: UserRole): NavItem[] {
 
   return [
     { href: "/", label: "Home", icon: HomeIcon },
+    { href: "/history", label: "History", icon: HistoryIcon },
     { href: "/profile", label: "Profile", icon: UserIcon },
   ];
 }
@@ -123,7 +139,7 @@ export function BottomNav({ role }: { role: UserRole }) {
         style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
-          const active = pathname === item.href;
+          const active = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
 
           return (
             <li key={item.href}>

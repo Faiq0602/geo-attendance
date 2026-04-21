@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AuthProvider, useAuthContext } from "@/components/AuthProvider";
 import { BottomNav } from "@/components/BottomNav";
+import { InstallPrompt } from "@/components/InstallPrompt";
 import { Sidebar } from "@/components/Sidebar";
 
 function DashboardShell({ children }: { children: ReactNode }) {
@@ -48,6 +49,7 @@ function DashboardShell({ children }: { children: ReactNode }) {
       <div className="md:pl-20 lg:pl-60">
         <main className="mx-auto min-h-screen max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:px-8">{children}</main>
       </div>
+      <InstallPrompt />
       <BottomNav role={profile.role} />
     </div>
   );
